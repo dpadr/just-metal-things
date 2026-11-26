@@ -1,0 +1,15 @@
+# One data point on a technique card. Evidence appears only in this form.
+# No field carries an identity: no label that could be joined across cards to
+# rebuild one application's profile. Where two data points must be recognisably the
+# same application, say so in words on that card only.
+- renderer: forward+ | forward | deferred | tiled | visibility-buffer | mesh-heavy | compute-heavy | 2d | synthetic-bench | census
+  shaders: translated | native          # nothing about what they were translated from
+  hardware: M2-class Mac         # model class and memory, never a machine name
+  resolution: not stated
+  frame: ~25 ms, GPU-bound              # interval, and the bottleneck class from the diagnosis
+  bottleneck: [shader-register-pressure, serial-stages]
+  change: the technique as applied, in one line
+  result: number with unit, A/A spread, runs
+  exactness: exact | exact-with-proof | approximate | not-applicable   # defined in cards/README.md   # not-applicable for results where nothing was applied
+  confidence: measured | bench-only | single-run | desk-estimate | not-re-checked | pending-recheck | bench-constant-reference-excluded
+  shape_note: why it paid or did not, in terms of shape

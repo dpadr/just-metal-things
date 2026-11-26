@@ -1,0 +1,11 @@
+Just Metal things
+Copyright (c) 2026 the Just Metal things contributors
+
+Prose and documentation (cards, method, renderer and hardware pages, tool
+notes, templates, the index): Creative Commons Attribution 4.0 International,
+full text in LICENSE (SPDX: CC-BY-4.0).
+
+Code (the Python scripts and the toy code blocks in the pages): MIT, full text
+in LICENSE-CODE (SPDX: MIT).
+
+Third-party material is not covered by these licences: see THIRD-PARTY.md.
