@@ -60,18 +60,18 @@ Exact by the truth table for the compares shown, under relaxed and safe math; un
 
 ## Data points
 
-**Offline bench, constant-reference scenes excluded.** An earlier version of these figures was marked pending because the bench could render a constant reference frame (meaningless timing, trivial exactness). The bench verdicts were recomputed without those scenes; no direction changed. Figures are changes in time, median over scenes / draw-weighted. Measured under fast math. The qualitative caution stands: a fold that flattens a branch inside a loop can lose time, and no static test separated winners from losers. **Pending re-check:** bench re-run after fixes to the bench's bindings (an unbound buffer and an off-by-one in the texture-pool allocation made pool textures read zero in some scenes); the figures below have not changed.
+**Offline bench, fixed and validated.** The bench was fixed (a blend buffer bound, texture-pool sizes, an off-by-one in the pool allocation) and each reference run under validation first; shaders with a constant reference or a validation failure are excluded and not timed. Figures are changes in time (median over shaders / draw-weighted) under fast math, with the bench's own A/A beside them. Open outlier: one shader not exact.
 
 ```yaml
 - renderer: forward+
   shaders: translated
   hardware: M2-class Mac
-  resolution: bench
+  resolution: not stated
   frame: offline shader bench
   bottleneck: [shader-bound]
   change: compare chains folded to one negated compare
-  result: "-1.53 % median, -4.53 % draw-weighted; A/A: not recorded; runs: not recorded"
+  result: "-1.11 % median, -3.18 % draw-weighted over 60 timed shaders (20 faster, 4 slower beyond the A/A band; the slowest two +5 %, inside the A/A noise of those shaders); 59 of 60 exact, one not exact (new on the fixed bench, open); A/A draw-weighted +1.07 %"
   exactness: exact-with-proof
-  confidence: pending-recheck   # bench re-run after fixes to the bench's bindings
-  shape_note: "fill-heavy shaders with many compares gain most"
+  confidence: bench-validated
+  shape_note: "fill-heavy shaders with many compares gain most; the fold can lose where it flattens a branch inside a loop"
 ```

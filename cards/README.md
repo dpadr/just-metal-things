@@ -24,7 +24,7 @@ The `effort` field says where the change is made:
 
 ## Data-point fields
 
-`renderer` in a data point is one of forward+, forward, deferred, tiled, visibility-buffer, mesh-heavy, compute-heavy, 2d, synthetic-bench or census. `confidence` is one of measured, bench-only, single-run, desk-estimate, not-re-checked, pending-recheck, bench-constant-reference-excluded. A result without an A/A spread or run count says so ("A/A: not recorded; runs: not recorded"): no number is implied.
+`renderer` in a data point is one of forward+, forward, deferred, tiled, visibility-buffer, mesh-heavy, compute-heavy, 2d, synthetic-bench or census. `confidence` is one of measured, bench-only, single-run, desk-estimate, not-re-checked, pending-recheck, bench-constant-reference-excluded, bench-validated (a bench fixed and run with validation first, constant-reference and validation failures excluded). A result without an A/A spread or run count says so ("A/A: not recorded; runs: not recorded"): no number is implied.
 
 ## Written
 

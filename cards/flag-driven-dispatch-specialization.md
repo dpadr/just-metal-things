@@ -93,18 +93,18 @@ Exact with proof: compare outputs over recorded scenes with an A/A floor; for fl
 
 ## Data points
 
-**Offline bench, constant-reference scenes excluded.** An earlier version of these figures was marked pending because the bench could render a constant reference frame (meaningless timing, trivial exactness). The bench verdicts were recomputed without those scenes; no direction changed. Figures are changes in time, median over scenes / draw-weighted. Measured under fast math. A +10 % cost case from an earlier run was withdrawn: its reference was degenerate. **Pending re-check:** bench re-run after fixes to the bench's bindings (an unbound buffer and an off-by-one in the texture-pool allocation made pool textures read zero in some scenes); the figures below have not changed.
+**Offline bench, fixed and validated.** The bench was fixed (a blend buffer bound, texture-pool sizes, an off-by-one in the pool allocation) and each reference run under validation first; shaders with a constant reference or a validation failure are excluded and not timed. Figures are changes in time (median over shaders / draw-weighted) under fast math, with the bench's own A/A beside them. The earlier +10 % cost case stays withdrawn (its reference was degenerate).
 
 ```yaml
 - renderer: forward+
   shaders: translated
   hardware: M2-class Mac
-  resolution: bench
+  resolution: not stated
   frame: offline shader bench
   bottleneck: [shader-register-pressure]
   change: code after a flag dispatch specialized per flag value
-  result: "-21.6 % median, -21.4 % draw-weighted over the shaders carrying the pattern; A/A: not recorded; runs: not recorded"
+  result: "-20.90 % median, -21.07 % draw-weighted over 120 timed shaders (110 faster by more than 2 %, 2 slower by more than 2 %, the slowest +3.6 %); 119 of 120 bit-exact (the one other differs by fusing drift of at most 2.3e-7, bit-exact with fusing off); 19 failed validation and 17 had a constant reference, not timed; A/A: not quoted in the rerun summary"
   exactness: exact-with-proof
-  confidence: pending-recheck   # bench re-run after fixes to the bench's bindings
-  shape_note: "the gain tracks spill removed, not instructions removed; shaders without spill gained little"
+  confidence: bench-validated
+  shape_note: "the gain tracks spill removed, not instructions removed; shaders without spill gained little; open: one shader still has a constant reference on the fixed bench, so its cost is not measured"
 ```

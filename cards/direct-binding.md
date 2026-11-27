@@ -59,18 +59,18 @@ Expected exact (the same textures and samplers are sampled), but a pixel differe
 
 ## Data points
 
-**Offline bench, constant-reference scenes excluded.** An earlier version of these figures was marked pending because the bench could render a constant reference frame (meaningless timing, trivial exactness). The bench verdicts were recomputed without those scenes; no direction changed. Figures are changes in time, median over scenes / draw-weighted. Measured under fast math. **Open:** one scene showed a real 8-pixel difference, and the safety of the change with border-address samplers is not yet established, so exactness is not proven. **Pending re-check:** bench re-run after fixes to the bench's bindings (an unbound buffer and an off-by-one in the texture-pool allocation made pool textures read zero in some scenes); the figures below have not changed.
+**Offline bench, fixed and validated.** The bench was fixed (a blend buffer bound, texture-pool sizes, an off-by-one in the pool allocation) and each reference run under validation first; shaders with a constant reference or a validation failure are excluded and not timed. Figures are changes in time (median over shaders / draw-weighted) under fast math, with the bench's own A/A beside them. **Open:** one shader is not exact (about -8 % / +8 % of pixels in two orders; it is also not exact under another rewrite, so it follows the shader and scene), and border-sampler safety is not yet established; exactness is not proven. Open outliers: two shaders +9 %.
 
 ```yaml
 - renderer: forward+
   shaders: translated
   hardware: M2-class Mac
-  resolution: bench
+  resolution: not stated
   frame: offline shader bench
   bottleneck: [shader-bound]
   change: sampled textures on direct slots in hot shaders
-  result: "-3.28 % median, -1.81 % draw-weighted; A/A: not recorded; runs: not recorded"
+  result: "-3.28 % median over 57 timed shaders (31 faster, 5 slower beyond the A/A band); draw-weighted -0.10 %, which is noise: two high-draw shaders swing by about 17 % in the A/A; 56 of 57 exact; A/A median +0.00 %, draw-weighted -2.61 %"
   exactness: approximate
-  confidence: pending-recheck   # bench re-run after fixes to the bench's bindings
-  shape_note: "fixed-slot textures sampled repeatedly; one scene with a real 8-pixel difference is still open, and border-sampler safety is pending"
+  confidence: bench-validated
+  shape_note: "fixed-slot textures sampled repeatedly; the median is the figure to read, the draw-weighted one is dominated by two noisy shaders"
 ```

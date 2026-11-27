@@ -47,6 +47,6 @@ links: []
   change: the technique as applied, in one line
   result: number with unit, A/A spread, runs
   exactness: exact | exact-with-proof | approximate | not-applicable
-  confidence: measured | bench-only | single-run | desk-estimate | not-re-checked | pending-recheck | bench-constant-reference-excluded
+  confidence: measured | bench-only | single-run | desk-estimate | not-re-checked | pending-recheck | bench-constant-reference-excluded | bench-validated
   shape_note: why it paid or did not, in terms of shape
 ```

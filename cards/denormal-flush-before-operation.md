@@ -63,18 +63,18 @@ Exact **up to the sign of zero**: the hardware flushes a denormal input to a zer
 
 ## Data points
 
-**Offline bench, constant-reference scenes excluded.** An earlier version of these figures was marked pending because the bench could render a constant reference frame (meaningless timing, trivial exactness). The bench verdicts were recomputed without those scenes; no direction changed. Figures are changes in time, median over scenes / draw-weighted. Measured under fast math. **Pending re-check:** bench re-run after fixes to the bench's bindings (an unbound buffer and an off-by-one in the texture-pool allocation made pool textures read zero in some scenes); the figures below have not changed.
+**Offline bench, fixed and validated.** The bench was fixed (a blend buffer bound, texture-pool sizes, an off-by-one in the pool allocation) and each reference run under validation first; shaders with a constant reference or a validation failure are excluded and not timed. Figures are changes in time (median over shaders / draw-weighted) under fast math, with the bench's own A/A beside them. Open outliers: one shader +32 %, one not exact.
 
 ```yaml
 - renderer: forward+
   shaders: translated
   hardware: M2-class Mac
-  resolution: bench
+  resolution: not stated
   frame: offline shader bench
   bottleneck: [shader-bound]
   change: flushes dropped before multiply, add, fused multiply-add and compare
-  result: "-1.73 % median, -4.34 % draw-weighted; A/A: not recorded; runs: not recorded"
+  result: "-1.59 % median, -3.03 % draw-weighted over 60 timed shaders (25 faster, 4 slower beyond the A/A band); 59 of 60 exact, one not exact (it is also not exact under another rewrite, so it follows the shader, not this rule: open); one shader +32 %; A/A median +0.00 %, draw-weighted +2.51 %"
   exactness: exact-with-proof
-  confidence: pending-recheck   # bench re-run after fixes to the bench's bindings
+  confidence: bench-validated
   shape_note: "the saving is a few instructions per operand, so it shows in shaders dominated by such arithmetic; exact up to the sign of zero"
 ```
