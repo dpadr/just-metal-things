@@ -4,7 +4,7 @@ One page per issue: the symptom, the OS and hardware it was seen on, the smalles
 
 Every page has a **Filed as** field and a **Me too** list.
 
-Statuses: *candidate* (suspected Apple bug, repro not reduced), *suspected* (inferred, not proven), *explained* (cause understood), *as observed* (a tool limit we hit), *reported* (told to us, not verified here).
+Statuses: *candidate* (suspected Apple bug, repro not reduced), *suspected* (inferred, not proven), *explained* (cause understood), *as observed* (a tool limit we hit), *reported* (told to us, not verified here), *explained* (a gotcha with a known cause and fix: a setting, not a bug).
 
 | Page | Kind | Status |
 |---|---|---|
@@ -13,11 +13,10 @@ Statuses: *candidate* (suspected Apple bug, repro not reduced), *suspected* (inf
 | [Compiler service dies building a mesh pipeline whose fragment input the mesh stage does not declare](compiler-service-dies-on-unmatched-mesh-fragment-inputs.md) | suspected compiler bug | candidate; needs a reduced repro |
 | [A render command buffer on a second queue that waits on the first queue stalls for about four seconds](cross-queue-render-wait-stall.md) | suspected OS bug | candidate; needs a reduced repro |
 | [Game Mode holds the GPU at its lowest clock after a few minutes](game-mode-clock-collapse.md) | suspected OS behaviour | candidate; M2 and macOS 27 recheck inconclusive so far |
-| [Command-line GPU debugger profiling needs M3 or later](gpudebug-profiling-needs-m3.md) | tool limit | reported; not verified here |
 | [Page-ins of a mapped file stall, and can deadlock, under the system's periodic disk sync](mapped-file-page-in-stall-under-periodic-sync.md) | OS behaviour | reported; the cause below comes from reading a kernel debug kit and has not been independently verified |
 | [The Metal performance HUD log: what we know](metal-hud-log.md) | tool note | unverified |
 | [Residency set attached to the queue: a driver state that re-wires memory (name the set per command buffer instead)](residency-set-on-queue.md) | suspected OS or driver behaviour with a workaround | workaround in use; cause open |
-| [Empty shader-profiler samples when recording with xctrace attach](shader-profiler-empty-samples-xctrace-attach.md) | tool limit (suspected) | suspected; inferred, not proven |
+| [Shader profiler shows the shader list but no samples: a GPU counter set must be active](shader-profiler-no-samples-without-counter-set.md) | gotcha (a setting) | explained |
 | [Traces inflate CPU waits and slow the app](traces-inflate-cpu-waits.md) | tool limit | as observed |
 | [Xcode cannot profile mesh pipelines](xcode-no-profiling-of-mesh-pipelines.md) | tool limit | as observed; not reported |
 
