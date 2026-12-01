@@ -139,7 +139,18 @@
   status: open
   links: [tools/README.md#apple, cards/README.md]
   path: cards/commit-when-the-gpu-runs-dry.md
-  data_points: []
+  data_points:
+    - renderer: forward
+      shaders: translated
+      hardware: M2-class Mac
+      resolution: bench
+      frame: bench
+      bottleneck: [idle-at-seams]
+      change: detection only
+      result: "about 1 ms a frame of GPU idle sat at seams with encoded work not yet committed, because the cut was skipped while an earlier segment was in flight; A/A: not recorded; runs: not recorded"
+      exactness: not-applicable
+      confidence: desk-estimate
+      shape_note: "no gain measured"
 - id: denormal-flush-before-operation
   title: Drop explicit denormal flushes before operations that already flush
   renderer: [forward, deferred, tiled, compute-heavy]
@@ -155,7 +166,18 @@
   status: bench-only
   links: [tools/README.md#apple, cards/README.md]
   path: cards/denormal-flush-before-operation.md
-  data_points: []
+  data_points:
+    - renderer: forward+
+      shaders: translated
+      hardware: M2-class Mac
+      resolution: not stated
+      frame: offline shader bench
+      bottleneck: [shader-bound]
+      change: flushes dropped before multiply, add, fused multiply-add and compare
+      result: "-1.59 % median, -3.03 % draw-weighted over 60 timed shaders (25 faster, 4 slower beyond the A/A band); 59 of 60 exact, one not exact (it is also not exact under another rewrite, so it follows the shader, not this rule: open); one shader +32 %; A/A median +0.00 %, draw-weighted +2.51 %"
+      exactness: exact-with-proof
+      confidence: bench-validated
+      shape_note: "the saving is a few instructions per operand, so it shows in shaders dominated by such arithmetic; exact up to the sign of zero"
 - id: direct-binding
   title: Bind hot textures and samplers directly instead of through an argument-buffer struct
   renderer: [forward, deferred, tiled, compute-heavy]
@@ -171,7 +193,18 @@
   status: open
   links: [tools/README.md#apple, cards/README.md]
   path: cards/direct-binding.md
-  data_points: []
+  data_points:
+    - renderer: forward+
+      shaders: translated
+      hardware: M2-class Mac
+      resolution: not stated
+      frame: offline shader bench
+      bottleneck: [shader-bound]
+      change: sampled textures on direct slots in hot shaders
+      result: "-3.28 % median over 57 timed shaders (31 faster, 5 slower beyond the A/A band); draw-weighted -0.10 %, which is noise: two high-draw shaders swing by about 17 % in the A/A; 56 of 57 exact; A/A median +0.00 %, draw-weighted -2.61 %"
+      exactness: approximate
+      confidence: bench-validated
+      shape_note: "fixed-slot textures sampled repeatedly; the median is the figure to read, the draw-weighted one is dominated by two noisy shaders"
 - id: encode-ahead
   title: Encode ahead while the first passes of the frame wait
   renderer: [forward, deferred, tiled]
@@ -252,7 +285,18 @@
   status: bench-only
   links: [tools/README.md#apple, cards/README.md]
   path: cards/flag-driven-dispatch-specialization.md
-  data_points: []
+  data_points:
+    - renderer: forward+
+      shaders: translated
+      hardware: M2-class Mac
+      resolution: not stated
+      frame: offline shader bench
+      bottleneck: [shader-register-pressure]
+      change: code after a flag dispatch specialized per flag value
+      result: "-20.90 % median, -21.07 % draw-weighted over 120 timed shaders (110 faster by more than 2 %, 2 slower by more than 2 %, the slowest +3.6 %); 119 of 120 bit-exact (the one other differs by fusing drift of at most 2.3e-7, bit-exact with fusing off); 19 failed validation and 17 had a constant reference, not timed; A/A: not quoted in the rerun summary"
+      exactness: exact-with-proof
+      confidence: bench-validated
+      shape_note: "the gain tracks spill removed, not instructions removed; shaders without spill gained little; open: one shader still has a constant reference on the fixed bench, so its cost is not measured"
 - id: flat-index-reads
   title: Read flat data through a flat view instead of row-then-component
   renderer: [forward, deferred, tiled, compute-heavy]
@@ -268,7 +312,18 @@
   status: bench-only
   links: [tools/README.md#apple, cards/README.md]
   path: cards/flat-index-reads.md
-  data_points: []
+  data_points:
+    - renderer: forward+
+      shaders: translated
+      hardware: M2-class Mac
+      resolution: bench
+      frame: offline shader bench
+      bottleneck: [shader-bound]
+      change: flat index in place of row-then-component reads
+      result: "neutral; A/A: not recorded; runs: not recorded"
+      exactness: exact
+      confidence: pending-recheck   # bench re-run after fixes to the bench's bindings
+      shape_note: "the saving, if any, scales with how many uniform words a shader reads"
 - id: function-constants-for-pipeline-state
   title: Choose pipeline state with function constants, not shader epilogue code
   renderer: [forward, deferred, tiled, compute-heavy]
@@ -408,7 +463,18 @@
   status: bench-only
   links: [tools/README.md#apple, cards/README.md]
   path: cards/nan-aware-compare-chains.md
-  data_points: []
+  data_points:
+    - renderer: forward+
+      shaders: translated
+      hardware: M2-class Mac
+      resolution: not stated
+      frame: offline shader bench
+      bottleneck: [shader-bound]
+      change: compare chains folded to one negated compare
+      result: "-1.11 % median, -3.18 % draw-weighted over 60 timed shaders (20 faster, 4 slower beyond the A/A band; the slowest two +5 %, inside the A/A noise of those shaders); 59 of 60 exact, one not exact (new on the fixed bench, open); A/A draw-weighted +1.07 %"
+      exactness: exact-with-proof
+      confidence: bench-validated
+      shape_note: "fill-heavy shaders with many compares gain most; the fold can lose where it flattens a branch inside a loop"
 - id: nan-guards-on-sample-coordinates
   title: Drop NaN guards on sample coordinates where the sampler already defines the result
   renderer: [forward, deferred, tiled, compute-heavy]
@@ -635,7 +701,18 @@
   status: open
   links: [tools/README.md#apple, cards/README.md]
   path: cards/reroll-unrolled-loops.md
-  data_points: []
+  data_points:
+    - renderer: forward
+      shaders: translated
+      hardware: M2-class Mac
+      resolution: bench
+      frame: offline shader bench
+      bottleneck: [shader-register-pressure]
+      change: re-rolled an unrolled loop
+      result: "about -57 % where the base form spilled heavily; +20 to +85 % on shaders that did not; A/A: not recorded; runs: not recorded"
+      exactness: exact-with-proof
+      confidence: pending-recheck   # offline bench: re-check before relying on it
+      shape_note: "the gain tracks spill; without spill the loop overhead dominates"
 - id: runtime-constant-helper
   title: Put a value the renderer sets once behind a function constant
   renderer: [forward, deferred, tiled, compute-heavy]
@@ -651,7 +728,18 @@
   status: bench-only
   links: [tools/README.md#apple, cards/README.md]
   path: cards/runtime-constant-helper.md
-  data_points: []
+  data_points:
+    - renderer: forward+
+      shaders: translated
+      hardware: M2-class Mac
+      resolution: bench
+      frame: offline shader bench
+      bottleneck: [shader-bound]
+      change: helper value moved behind a function constant (the pixel-shader case)
+      result: "neutral; A/A: not recorded; runs: not recorded"
+      exactness: exact-with-proof
+      confidence: pending-recheck   # bench re-run after fixes to the bench's bindings
+      shape_note: "the saved branch is cheap, and extra pipeline variants cost compile time"
 - id: same-pass-tile-reads
   title: Read an attachment at its own pixel in the same pass
   renderer: [deferred, tiled, forward]
@@ -759,7 +847,29 @@
   status: open
   links: [tools/README.md#apple, cards/README.md]
   path: cards/size-optimized-compile.md
-  data_points: []
+  data_points:
+    - renderer: forward
+      shaders: translated
+      hardware: M2-class Mac
+      resolution: bench
+      frame: bench
+      bottleneck: [shader-register-pressure]
+      change: size-optimized compile of high-spill shaders
+      result: "about -11 % on one fill-heavy shader with large spill; slower on shaders near the register ceiling; four lit shaders not bit-identical (attributed to fusion differences); A/A: not recorded; runs: not recorded"
+      exactness: approximate
+      confidence: pending-recheck   # offline bench: re-check before relying on it
+      shape_note: "a gain only where spill was large; offline compiler size flag; offline bench"
+    - renderer: forward+
+      shaders: translated
+      hardware: M2-class Mac
+      resolution: bench
+      frame: bench
+      bottleneck: [shader-register-pressure]
+      change: size-optimized compile of one shader
+      result: "spill 176 to 128 bytes, 9 to 12 % faster; A/A: not recorded; runs: not recorded"
+      exactness: exact-with-proof
+      confidence: pending-recheck   # offline bench: re-check before relying on it
+      shape_note: "spill removed, not instructions; a figure from a separate measurement"
 - id: suspend-resume-parallel-encoding
   title: Encode one long pass on several threads with suspend and resume
   renderer: [forward, deferred, tiled, 2d]
@@ -829,7 +939,18 @@
   status: bench-only
   links: [tools/README.md#apple, cards/README.md]
   path: cards/trunc-before-int-conversion.md
-  data_points: []
+  data_points:
+    - renderer: forward+
+      shaders: translated
+      hardware: M2-class Mac
+      resolution: bench
+      frame: offline shader bench
+      bottleneck: [shader-bound]
+      change: trunc removed before truncating conversions
+      result: "neutral; A/A: not recorded; runs: not recorded"
+      exactness: exact-with-proof
+      confidence: pending-recheck   # bench re-run after fixes to the bench's bindings
+      shape_note: "time-neutral in the shaders measured, although an instruction per conversion goes away; the trunc call and the conversion remain two operations in the compiler's intermediate output under all three math modes"
 - id: uniform-precompute
   title: Precompute uniform-only work per draw
   renderer: [forward, deferred, tiled, compute-heavy]
@@ -872,7 +993,18 @@
   status: open
   links: [tools/README.md#apple, cards/README.md]
   path: cards/vertex-output-narrowing.md
-  data_points: []
+  data_points:
+    - renderer: forward+
+      shaders: translated
+      hardware: M2-class Mac
+      resolution: not applicable (census)
+      frame: not applicable (census of vertex outputs against fragment reads)
+      bottleneck: [vertex-bound]
+      change: census only
+      result: "in one application's hot set about a third of user varying components were read by no paired fragment function; no timing exists; A/A: not recorded; runs: not recorded"
+      exactness: not-applicable
+      confidence: measured
+      shape_note: "a census of how large the gap is, not a measured gain"
 - id: whole-pipelines-for-hot-shaders
   title: Compile hot pipelines whole, not specialized from a flexible base
   renderer: [forward, deferred, tiled, visibility-buffer, mesh-heavy]
@@ -888,4 +1020,37 @@
   status: open
   links: [tools/README.md#apple, cards/README.md]
   path: cards/whole-pipelines-for-hot-shaders.md
-  data_points: []
+  data_points:
+    - renderer: forward+
+      shaders: translated
+      hardware: M2-class Mac
+      resolution: bench
+      frame: offline shader bench
+      bottleneck: [shader-register-pressure]
+      change: hot pipelines compiled whole in the background, then archived, replacing flexible-base specializations
+      result: "specialization cost +1 to 3 % below 128 registers, +10 % at 128, +8 to 23 % with spill (offline bench; A/A: not recorded; runs: not recorded)"
+      exactness: exact-with-proof
+      confidence: pending-recheck   # bench figures: an offline bench may have rendered a constant reference; re-check before relying on them
+      shape_note: "the cost concentrates where the shader is at the register ceiling; light shaders showed almost nothing; register counts as reported by the compiled-shader statistics on M2 (a third-party disassembler)"
+    - renderer: forward+
+      shaders: translated
+      hardware: M2-class Mac
+      resolution: not stated
+      frame: GPU-bound
+      bottleneck: [shader-register-pressure]
+      change: hot pipelines compiled whole in the background, then archived (in-run A/B, ABBA)
+      result: "GPU time -0.6 to -1.5 ms a frame depending on the scene; energy per frame -3 to -6 %; with the archive, the second launch's pipeline build time fell by about 93 %; A/A: not recorded; runs: not recorded"
+      exactness: exact-with-proof
+      confidence: single-run   # one device; in-game, not the offline bench
+      shape_note: "an in-run A/B on one device, so not yet reproduced elsewhere; the gain depends on how much of the scene sits at the register ceiling"
+    - renderer: forward+
+      shaders: translated
+      hardware: M2-class Mac
+      resolution: not stated
+      frame: GPU-bound
+      bottleneck: [pipeline-compile-stutter]
+      change: every pipeline compiled whole (not only the hot ones) and archived
+      result: "archive size +2.8 %; no change in steady state; a smoother first minute; A/A: not recorded; runs: not recorded"
+      exactness: exact-with-proof
+      confidence: single-run   # one device, in-run A/B
+      shape_note: "compiling everything whole cost a little archive space and bought smoother first use, not steady-state time"
